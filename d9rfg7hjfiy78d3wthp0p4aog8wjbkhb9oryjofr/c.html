@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>C案 まいにちの議会｜佐藤まさたか（検討用モック）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1E7A54;--g2:#E7F3EC;--b:#23479B;--y:#FFE11A;--ink:#1f2a24;--sub:#52605a;--line:#DDE6E0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:#fff;line-height:1.85}
+a{color:inherit}
+h1,h2,h3{font-family:"Zen Maru Gothic",sans-serif;word-break:auto-phrase;text-wrap:balance}
+section[id]{scroll-margin-top:84px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:20px;height:70px}
+.hd .logo img{height:30px;display:block}
+.hd nav{display:flex;gap:4px;margin-left:auto}
+.hd nav a{padding:6px 12px;border-radius:99px;text-decoration:none;font-weight:700;font-size:15px}
+.hd nav a:hover{background:var(--g2)}
+.hd .cta{background:var(--g);color:#fff;border-radius:99px;padding:9px 18px;font-weight:700;text-decoration:none;font-size:14px}
+
+/* 主役：左に人、右に新着 */
+.mv{background:linear-gradient(180deg,var(--g2),#fff);padding:44px 0 56px}
+.mv .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:start}
+.me{text-align:center}
+.me img{width:min(360px,80vw);height:auto}
+.feedbox{background:#fff;border-radius:28px;padding:26px 28px;box-shadow:0 10px 30px rgba(30,122,84,.12)}
+.feedbox h2{font-size:24px;font-weight:900;display:flex;align-items:center;gap:10px}
+.feedbox h2:before{content:"";width:12px;height:12px;border-radius:50%;background:#E2483D;box-shadow:0 0 0 5px #fde0dc}
+.tl{list-style:none;margin-top:10px}
+.tl li a{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:13px 0;border-top:1px solid var(--line);text-decoration:none;line-height:1.6}
+.tl .src{grid-row:span 2;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px}
+.tl time{font-size:13px;color:var(--sub);font-weight:700}
+.tl b{font-weight:700}
+.tl li a:hover b{text-decoration:underline}
+.jumps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.jumps a{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);border-radius:16px;padding:12px 6px;text-decoration:none;font-weight:700;font-size:14px}
+.jumps a:hover{border-color:var(--g);background:var(--g2)}
+.jumps i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900}
+.note{font-size:12px;color:var(--sub);margin-top:10px}
+
+.sec{padding:80px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--g);font-weight:900;font-size:15px}
+.eyebrow:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--y);outline:2px solid var(--g)}
+.sec h2{font-size:clamp(28px,3.8vw,42px);font-weight:900;line-height:1.4;margin:8px 0 22px}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.about .figs{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+
+.prom{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.p{background:var(--g2);border-radius:24px;padding:26px}
+.p .n{font-family:"Zen Maru Gothic";font-weight:900;color:var(--g);font-size:30px;line-height:1}
+.p h3{font-size:21px;font-weight:900;margin:10px 0 6px;line-height:1.45}
+.p p{font-size:15px}
+
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.w{border:1px solid var(--line);border-radius:20px;padding:22px}
+.w .t{font-size:12px;font-weight:700;color:var(--b);background:#EAF0FB;border-radius:99px;padding:2px 10px}
+.w h3{font-size:20px;font-weight:900;margin:8px 0 4px;line-height:1.45}
+.w p{font-size:14.5px;color:#333}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.v{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.v .q{font-family:"Zen Maru Gothic";font-size:40px;line-height:1;color:var(--g)}
+.v b{display:block;font-family:"Zen Maru Gothic";font-size:18px;line-height:1.5}
+.v small{color:var(--sub)}
+.rep{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}
+.rep .no{flex:0 0 76px;height:96px;border-radius:8px;background:var(--b);color:#fff;display:grid;place-items:center;text-align:center;font-weight:900;font-family:"Zen Maru Gothic";line-height:1.2}
+.rep ul{font-size:14px;padding-left:1.1em;line-height:1.65}
+.rep time{font-size:13px;color:var(--sub);font-weight:700}
+
+.meet{background:var(--g);color:#fff;border-radius:32px;padding:48px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.meet .eyebrow{color:var(--y)}
+.meet a{background:var(--y);color:var(--ink);border-radius:99px;padding:14px 26px;font-weight:900;text-decoration:none}
+.ft{padding:40px 0 100px;color:var(--sub);font-size:14px;margin-top:60px;border-top:1px solid var(--line)}
+/* スマホの下のタブ（白井サイトと同じ考え方） */
+.tabbar{display:none}
+.mock{position:fixed;left:12px;bottom:12px;z-index:30;background:#000;color:#fff;font-size:12px;padding:4px 10px;border-radius:6px;opacity:.75}
+@media (max-width:860px){
+  .hd nav,.hd .cta{display:none}
+  .mv .wrap,.about,.prom,.works,.split,.meet{grid-template-columns:1fr}
+  .me img{width:220px}
+  .jumps{display:none}
+  .sec{padding:56px 0}.meet{padding:30px 22px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0 0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:700;text-decoration:none;gap:2px}
+  .tabbar i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px}
+  .mock{bottom:72px}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="#top"><img src="assets/satomasataka.png" alt="佐藤まさたか"></a>
+  <nav><a href="#about">ごあいさつ</a><a href="#works">しごと</a><a href="#voices">おうえん</a><a href="#report">しせいれぽーと</a></nav>
+  <a class="cta" href="#contact">れんらく</a>
+</div></header>
+
+<main id="top">
+<section class="mv"><div class="wrap">
+  <div class="me"><img src="assets/img_masataka.png" alt="佐藤まさたか 東村山市議会議員 超党派無所属"></div>
+  <div class="feedbox">
+    <h2>あたらしい発信</h2>
+    <ul class="tl" id="tl"></ul>
+    <div class="jumps">
+      <a data-sns="blog" href=""><i style="background:var(--g)">✎</i>ブログ</a>
+      <a data-sns="x" href=""><i style="background:#111">𝕏</i>X</a>
+      <a data-sns="facebook" href=""><i style="background:#1877F2">f</i>Facebook</a>
+      <a href="#report"><i style="background:var(--b)">報</i>れぽーと</a>
+    </div>
+    <p class="note">※ブログは更新すると自動でここに出ます（本番を同じドメインに置く場合）。X・Facebook は、選んだ投稿を1本ずつ載せる形になります。</p>
+  </div>
+</div></section>
+
+<section class="sec" id="about"><div class="wrap about">
+  <div>
+    <span class="eyebrow">ごあいさつ</span>
+    <h2>つなぐ力、つながって生まれる力が幸せをつくる。</h2>
+    <p>子どもや若者が夢を持てるまち。いのちと環境が大切にされ安心して暮らせるまち。私が思う「幸せなまち」とはそういうまちです。地域をつなぎ、世代をつないで、新しい時代にふさわしい東村山をつくっていきましょう。</p>
+  </div>
+  <div class="figs" id="figs"></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow">ずっと続けていること</span>
+  <h2>3つのやくそく</h2>
+  <div class="prom" id="prom"></div>
+</div></section>
+
+<section class="sec" id="works" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow">しごと</span>
+  <h2>これまでに力を入れてきたこと</h2>
+  <div class="works" id="wl"></div>
+</div></section>
+
+<section class="sec" style="background:#FAFCFB;padding-top:64px"><div class="wrap split">
+  <div id="voices"><span class="eyebrow">おうえん</span><h2>全国の仲間から</h2><div id="vs"></div></div>
+  <div id="report"><span class="eyebrow">しせいれぽーと</span><h2>紙のレポート</h2><div id="reps"></div></div>
+</div></section>
+
+<section id="contact" style="padding-top:64px"><div class="wrap"><div class="meet">
+  <div><span class="eyebrow">まさたかミーティング</span><h2 style="font-size:clamp(24px,3.2vw,34px);margin:8px 0">だれでも参加できます。市政のこと、話しませんか。</h2><p>議会の前と後に、会場とオンラインで開いています。</p></div>
+  <a href="">れんらくする</a>
+</div></div></section>
+</main>
+<footer class="ft"><div class="wrap">佐藤まさたか　東村山市議会議員（超党派無所属）　© Sato Masataka.</div></footer>
+
+<nav class="tabbar" aria-label="すぐ飛べるボタン">
+  <a href="#top"><i style="background:#E2483D">新</i>新着</a>
+  <a data-sns="blog" href=""><i style="background:var(--g)">✎</i>ブログ</a>
+  <a data-sns="x" href=""><i style="background:#111">𝕏</i>X</a>
+  <a data-sns="facebook" href=""><i style="background:#1877F2">f</i>Facebook</a>
+  <a href="#contact"><i style="background:var(--b)">✉</i>れんらく</a>
+</nav>
+<div class="mock">C案 検討用モック</div>
+
+<script src="data.js"></script><script src="figures.js"></script>
+<script>
+const D=SATO,$=id=>document.getElementById(id);
+document.querySelectorAll("[data-sns]").forEach(a=>{a.href=D.sns[a.dataset.sns];a.target="_blank";a.rel="noopener"});
+// ブログとレポートを日付順に混ぜた新着
+loadBlog(items=>{
+  const r=D.reports[0];
+  const all=[...items.map(b=>({...b,src:"ブログ",c:"var(--g)"})),{date:r.date,title:`しせいれぽーと 第${r.no}号を発行`,url:"#report",src:"報",c:"var(--b)"}]
+    .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+  $("tl").innerHTML=all.map(x=>`<li><a href="${x.url}" ${x.url[0]==="#"?"":'target="_blank" rel="noopener"'}><span class="src" style="background:${x.c}">${x.src==="ブログ"?"✎":"報"}</span><time>${fmtDate(x.date)}・${x.src==="ブログ"?"ブログ":"れぽーと"}</time><b>${x.title}</b></a></li>`).join("");
+});
+$("figs").innerHTML=FIG.crowd(200).slice(0,4).join("");
+$("prom").innerHTML=D.promises.map((p,i)=>`<div class="p"><div class="n">0${i+1}</div><h3>${p.title}</h3><p>${p.body}</p></div>`).join("");
+$("wl").innerHTML=D.works.map(w=>`<div class="w"><span class="t">#${w.tag}</span><h3>${w.title}</h3><p>${w.body}</p></div>`).join("");
+$("vs").innerHTML=D.supporters.map(s=>`<div class="v"><span class="q">“</span><div><b>${s.head}</b><small>${s.name}／${s.role}</small></div></div>`).join("");
+$("reps").innerHTML=D.reports.map(r=>`<a class="rep" href=""><span class="no">第${r.no}<br>号</span><div><time>${fmtDate(r.date)}</time><ul>${r.topics.map(t=>`<li>${t}</li>`).join("")}</ul></div></a>`).join("");
+</script>
+</body>
+</html>

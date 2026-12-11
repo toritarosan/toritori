@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>B案 きいろの顔｜佐藤まさたか（検討用モック）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFE11A;--ink:#151515;--blue:#1F4E9E;--sub:#4a4a4a;--paper:#FFFDF2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:#fff;line-height:1.9}
+a{color:inherit}
+h1,h2,h3{font-family:"Zen Kaku Gothic New",sans-serif;word-break:auto-phrase;text-wrap:balance}
+section[id]{scroll-margin-top:76px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.hd{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:3px solid var(--ink)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.hd .logo{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:22px;text-decoration:none}
+.hd nav{display:flex;gap:2px}
+.hd nav a{padding:6px 12px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none}
+.hd nav a:hover{background:#fff}
+.menu{display:none;border:2px solid var(--ink);border-radius:8px;background:#fff;font-weight:700;padding:4px 12px}
+
+.mv{background:var(--y);border-bottom:3px solid var(--ink);overflow:hidden}
+.mv .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding-top:40px;padding-bottom:48px}
+.mv .face{width:min(420px,70vw);aspect-ratio:1.2;background:url(assets/face_on_yellow.png) center/contain no-repeat}
+.mv .tate{writing-mode:vertical-rl;font-family:"Zen Kaku Gothic New";font-weight:900;font-size:clamp(26px,3vw,38px);letter-spacing:.08em;line-height:1.5;justify-self:end}
+.mv .name small{display:block;font-weight:700;font-size:15px}
+.mv .name h1{font-size:clamp(40px,5vw,64px);font-weight:900;line-height:1.2;margin:6px 0 14px}
+.tag{display:inline-block;background:var(--blue);color:#fff;font-weight:900;padding:4px 12px;font-size:15px;border:2px solid var(--ink)}
+
+.sec{padding:84px 0}
+.kicker{display:flex;align-items:center;gap:12px;font-weight:900;font-size:14px}
+.kicker:before{content:"";width:28px;height:4px;background:var(--ink)}
+.sec h2{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.35;margin:10px 0 24px}
+
+/* あたらしい発信：タブ */
+.tabs{display:flex;gap:0;margin-top:8px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:900;font-size:16px;padding:12px 22px;border:3px solid var(--ink);border-bottom:0;background:#fff;cursor:pointer;margin-right:-3px;border-radius:14px 14px 0 0}
+.tabs button[aria-selected=true]{background:var(--y)}
+.panel{border:3px solid var(--ink);border-radius:0 18px 18px 18px;padding:24px;background:var(--paper);box-shadow:8px 8px 0 var(--ink)}
+.panel[hidden]{display:none}
+.feed{list-style:none}
+.feed a{display:flex;gap:18px;padding:14px 0;border-bottom:2px dotted #c9c3a8;text-decoration:none;line-height:1.6;font-weight:500}
+.feed time{font-weight:900;white-space:nowrap;color:var(--blue)}
+.feed a:hover span{text-decoration:underline}
+.embed{border:2px dashed #b4ad90;border-radius:14px;padding:26px;text-align:center;color:var(--sub);font-size:14px;background:#fff}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--ink);color:#fff;font-weight:900;padding:12px 22px;border-radius:99px;text-decoration:none}
+.go:after{content:"→"}
+.sns-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.sns-row a{display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid var(--ink);border-radius:14px;padding:14px;font-weight:900;text-decoration:none;background:#fff}
+.sns-row a:hover{background:var(--y)}
+
+/* やくそく */
+.prom{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.p{border:3px solid var(--ink);border-radius:20px;padding:26px;background:#fff;position:relative}
+.p .n{position:absolute;top:-22px;left:20px;background:var(--y);border:3px solid var(--ink);border-radius:99px;padding:0 14px;font-weight:900;font-family:"Zen Kaku Gothic New";font-size:22px}
+.p h3{font-size:22px;font-weight:900;margin:8px 0 8px;line-height:1.45}
+.p p{font-size:15px}
+
+/* じんぶつ */
+.who{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center}
+.who img{width:100%;height:auto}
+.who dl{display:grid;grid-template-columns:7em 1fr;gap:6px 16px;margin-top:6px}
+.who dt{font-weight:900}
+
+/* しごと */
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:3px solid var(--ink)}
+.w{padding:26px 26px 26px 0;border-bottom:3px solid var(--ink);display:grid;grid-template-columns:52px 1fr;gap:14px}
+.w:nth-child(odd){border-right:3px solid var(--ink)}
+.w:nth-child(even){padding-left:26px}
+.w .i{width:52px;height:52px;border-radius:50%;background:var(--y);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900}
+.w h3{font-size:21px;font-weight:900;line-height:1.4}
+.w p{font-size:15px;color:#333;margin-top:4px}
+
+.voices{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.v{background:#fff;border-left:8px solid var(--y);padding:18px 22px;box-shadow:0 0 0 2px var(--ink) inset}
+.v b{font-family:"Zen Kaku Gothic New";font-size:20px;display:block;line-height:1.5}
+.v span{font-size:13px;color:var(--sub)}
+
+.reps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.r{border:3px solid var(--ink);border-radius:16px;text-decoration:none;background:#fff;overflow:hidden;display:block}
+.r .top{background:var(--blue);color:#fff;padding:10px 18px;font-weight:900;display:flex;justify-content:space-between}
+.r ul{padding:14px 18px 18px 34px;font-size:14px;line-height:1.7}
+
+.meet{background:var(--ink);color:#fff;border-radius:28px;padding:52px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.meet .kicker:before{background:var(--y)}
+.meet .go{background:var(--y);color:var(--ink)}
+.ft{border-top:3px solid var(--ink);background:var(--y);padding:36px 0;margin-top:84px}
+.ft .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-weight:700}
+.mock{position:fixed;left:12px;bottom:12px;z-index:30;background:#000;color:#fff;font-size:12px;padding:4px 10px;border-radius:6px;opacity:.75}
+@media (max-width:860px){
+  .hd nav{display:none}.menu{display:block}
+  .mv .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .mv .tate{writing-mode:horizontal-tb;justify-self:center;order:2;font-size:22px}
+  .mv .name{order:3}
+  .prom,.reps,.voices,.who,.sns-row,.works,.meet{grid-template-columns:1fr}
+  .prom{gap:34px}.who img{max-width:260px;margin:auto}
+  .w:nth-child(odd){border-right:0}.w:nth-child(even){padding-left:0}
+  .sec{padding:60px 0}.meet{padding:32px 22px}
+  .feed a{flex-direction:column;gap:0}
+  .tabs button{padding:10px 14px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="#top">佐藤まさたか</a>
+  <nav><a href="#now">あたらしい発信</a><a href="#who">じんぶつ</a><a href="#works">しごと</a><a href="#voices">おうえん</a><a href="#report">しせいれぽーと</a><a href="#contact">れんらく</a></nav>
+  <button class="menu" type="button">メニュー</button>
+</div></header>
+
+<main id="top">
+<section class="mv"><div class="wrap">
+  <p class="tate">このまちには、<br>「まさたか」がいる。</p>
+  <div class="face" role="img" aria-label="まさたかくんの顔"></div>
+  <div class="name"><small>東村山市議会議員</small><h1>佐藤<br>まさたか</h1><span class="tag">超党派無所属</span></div>
+</div></section>
+
+<section class="sec" id="now"><div class="wrap">
+  <p class="kicker">あたらしい発信</p>
+  <h2>いま、まさたかが伝えていること</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="t1">ブログ</button>
+    <button role="tab" aria-selected="false" data-t="t2">X</button>
+    <button role="tab" aria-selected="false" data-t="t3">Facebook</button>
+  </div>
+  <div class="panel" id="t1"><ul class="feed" id="feed"></ul><a class="go" data-sns="blog" href="">ブログをもっと読む</a></div>
+  <div class="panel" id="t2" hidden><div class="embed">ここに X の投稿を1本埋め込みます（本番で選ぶ）。<br>ログインしていない人にも表示されます。</div><a class="go" data-sns="x" href="">X をひらく（@sato_masataka）</a></div>
+  <div class="panel" id="t3" hidden><div class="embed">ここに Facebook の投稿を1本埋め込みます（本番で選ぶ）。</div><a class="go" data-sns="facebook" href="">Facebook をひらく</a></div>
+  <div class="sns-row"><a data-sns="blog" href="">📝 ブログ</a><a data-sns="x" href="">𝕏 X</a><a data-sns="facebook" href="">f Facebook</a></div>
+</div></section>
+
+<section class="sec" id="keep" style="background:var(--paper);border-block:3px solid var(--ink)"><div class="wrap">
+  <p class="kicker">ずっと続けていること</p>
+  <h2>3つのやくそく</h2>
+  <div class="prom" id="prom"></div>
+</div></section>
+
+<section class="sec" id="who"><div class="wrap who">
+  <img src="assets/img_masataka.png" alt="佐藤まさたかの写真">
+  <div>
+    <p class="kicker">じんぶつ</p>
+    <h2>どの問題も当事者に寄り添い、共に解決の道を探る</h2>
+    <dl>
+      <dt>うまれ</dt><dd>1963年 日野市</dd>
+      <dt>学歴</dt><dd>慶應義塾大学経済学部卒（中高社会科教員免許）</dd>
+      <dt>しごと</dt><dd>民間社会教育機関・保育所の職員として、子どもたちの野外教育、保育、学童保育などに従事</dd>
+      <dt>議員</dt><dd>2003年4月 東村山市議選に初当選</dd>
+    </dl>
+  </div>
+</div></section>
+
+<section class="sec" id="works" style="padding-top:0"><div class="wrap">
+  <p class="kicker">しごと</p>
+  <h2>これまでに力を入れてきたこと</h2>
+  <div class="works" id="works-list"></div>
+</div></section>
+
+<section class="sec" id="voices" style="background:var(--y);border-block:3px solid var(--ink)"><div class="wrap">
+  <p class="kicker">おうえん</p>
+  <h2>全国の仲間から</h2>
+  <div class="voices" id="vs"></div>
+</div></section>
+
+<section class="sec" id="report"><div class="wrap">
+  <p class="kicker">しせいれぽーと</p>
+  <h2>紙のレポートも、ここで</h2>
+  <div class="reps" id="reps"></div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="meet">
+  <div><p class="kicker">まさたかミーティング</p><h2 style="font-size:clamp(26px,3.4vw,38px);margin:10px 0">だれでも参加できます</h2><p>議会の前と後に、会場とオンラインで。日程はブログとSNSでお知らせします。</p></div>
+  <a class="go" href="">れんらくする</a>
+</div></div></section>
+</main>
+<footer class="ft"><div class="wrap"><span>佐藤まさたか　東村山市議会議員</span><span>© Sato Masataka.</span></div></footer>
+<div class="mock">B案 検討用モック</div>
+
+<script src="data.js"></script>
+<script>
+const D=SATO,$=id=>document.getElementById(id);
+document.querySelectorAll("[data-sns]").forEach(a=>{a.href=D.sns[a.dataset.sns];a.target="_blank";a.rel="noopener"});
+document.querySelectorAll("[role=tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[role=tab]").forEach(x=>{x.setAttribute("aria-selected",x===b);$(x.dataset.t).hidden=x!==b})});
+loadBlog(items=>{$("feed").innerHTML=items.map(b=>`<li><a href="${b.url}" target="_blank" rel="noopener"><time>${fmtDate(b.date)}</time><span>${b.title}</span></a></li>`).join("")});
+$("prom").innerHTML=D.promises.map((p,i)=>`<div class="p"><span class="n">0${i+1}</span><h3>${p.title}</h3><p>${p.body}</p></div>`).join("");
+$("works-list").innerHTML=D.works.map((w,i)=>`<div class="w"><span class="i">${i+1}</span><div><h3>${w.title}</h3><p>${w.body}</p></div></div>`).join("");
+$("vs").innerHTML=D.supporters.map(s=>`<div class="v"><b>${s.head}</b><span>${s.name}（${s.role}）</span></div>`).join("");
+$("reps").innerHTML=D.reports.map(r=>`<a class="r" href=""><div class="top"><span>第${r.no}号</span><span>${fmtDate(r.date)}</span></div><ul>${r.topics.map(t=>`<li>${t}</li>`).join("")}</ul></a>`).join("");
+</script>
+</body>
+</html>

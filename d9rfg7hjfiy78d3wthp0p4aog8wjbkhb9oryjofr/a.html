@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>A案 まちのみんな｜佐藤まさたか（検討用モック）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F1EA;--ink:#1d1d1d;--sub:#555;--y:#FFE11A;--line:#E4E0D4;--blue:#2457A6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.9;font-size:16px}
+a{color:inherit}
+h1,h2,h3,.maru{font-family:"Zen Maru Gothic",sans-serif;word-break:auto-phrase;text-wrap:balance}
+section[id]{scroll-margin-top:80px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ヘッダー */
+.hd{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;transition:background .2s}
+.hd.on{background:rgba(255,255,255,.94);box-shadow:0 1px 0 var(--line)}
+.hd .logo{font-family:"Zen Maru Gothic";font-weight:900;font-size:20px;text-decoration:none;opacity:0;transition:opacity .2s}
+.hd.on .logo{opacity:1}
+.hd .pills{opacity:0;pointer-events:none;transition:opacity .2s}.hd.on .pills{opacity:1;pointer-events:auto}
+.pills{display:flex;gap:4px;list-style:none;flex-wrap:wrap;justify-content:center}
+.pills a{display:block;padding:7px 15px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700;text-decoration:none}
+.pills a:hover{background:var(--y)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:99px;padding:10px 20px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+
+/* 主役の絵 */
+.mv{position:relative;padding:96px 24px 40px;text-align:center;overflow:hidden}
+.mv .catch{position:absolute;right:5vw;top:110px;writing-mode:vertical-rl;font-family:"Zen Maru Gothic";font-weight:900;font-size:22px;letter-spacing:.12em;line-height:1.6}
+.mv .role{font-weight:700;font-size:15px;letter-spacing:.08em}
+.mv h1{font-size:clamp(76px,15vw,200px);font-weight:900;line-height:1;letter-spacing:.02em;margin:4px 0 0}
+.mv h1 small{display:block;font-size:clamp(18px,2.4vw,28px);letter-spacing:.3em;font-weight:700;margin-top:10px}
+.stage{display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,1.2vw,18px);margin-top:-18px}
+.stage .fig{width:auto;flex:0 0 auto}
+.stage .hero{position:relative;flex:0 0 auto;display:flex;flex-direction:column;align-items:center}
+.stage .hero .body{width:150px;height:120px;background:var(--blue);border-radius:60px 60px 12px 12px;margin-top:-26px}
+.mv .pillrow{margin-top:28px}
+.badge{display:inline-block;background:var(--blue);color:#fff;font-weight:900;font-family:"Zen Maru Gothic";padding:4px 14px;border-radius:6px;font-size:15px;margin-top:14px}
+
+/* 白い紙 */
+.sheet{background:#fff;border-radius:48px 48px 0 0;position:relative}
+.label{display:inline-block;position:relative;background:var(--bg);border-radius:99px;padding:4px 14px;font-size:13px;font-weight:700}
+.label:after{content:"";position:absolute;left:22px;bottom:-6px;border:6px solid transparent;border-top-color:var(--bg);border-bottom:0}
+.label{background:#fff}.label:after{border-top-color:#fff}
+.sheet .label{background:var(--y)}.sheet .label:after{border-top-color:var(--y)}
+.sec{padding:88px 0}
+.sec h2{font-size:clamp(30px,4.4vw,48px);font-weight:900;line-height:1.35;margin:18px 0 10px}
+.lead{color:var(--sub);max-width:640px}
+
+/* いまのまさたか（最新の発信） */
+.now{padding:56px 0 24px}
+.now-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-top:22px}
+.box{border:2px solid var(--ink);border-radius:22px;padding:22px 24px;background:#fff}
+.box h3{font-size:20px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.box h3 a{font-size:13px;font-family:"Noto Sans JP";font-weight:700}
+.feed{list-style:none;margin-top:8px}
+.feed li a{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-top:1px dashed var(--line);text-decoration:none;line-height:1.6}
+.feed li:first-child a{border-top:0}
+.feed time{font-weight:700;font-size:14px;color:var(--blue)}
+.feed li a:hover span{text-decoration:underline}
+.jump{display:grid;gap:12px}
+.jump a{display:flex;align-items:center;gap:14px;border-radius:18px;padding:16px 18px;text-decoration:none;font-weight:700;line-height:1.4;border:2px solid var(--ink);background:#fff}
+.jump a b{font-family:"Zen Maru Gothic";font-size:19px;display:block}
+.jump a small{font-weight:500;font-size:13px;color:var(--sub)}
+.jump .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px;flex:0 0 46px}
+.jump a:after{content:"→";margin-left:auto;font-size:20px}
+.jump a:hover{background:var(--y)}
+.note{font-size:12px;color:var(--sub);margin-top:10px}
+
+/* ずっと続けていること */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:44px 0}
+.row:nth-child(even) .pic{order:-1}
+.num{display:flex;align-items:center;gap:10px;font-weight:700}
+.num b{font-family:"Zen Maru Gothic";font-size:28px}
+.num small{color:#777;font-size:13px}
+.row h3{font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.4;margin:10px 0 14px}
+.pic{aspect-ratio:1;max-width:380px;width:100%;margin:auto;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+
+/* しごと */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.card{background:var(--bg);border-radius:24px;padding:26px 24px}
+.card .tag{display:inline-block;font-size:12px;font-weight:700;background:#fff;border-radius:99px;padding:2px 12px}
+.card h3{font-size:22px;font-weight:900;margin:10px 0 6px;line-height:1.45}
+.card p{font-size:15px;color:#333;line-height:1.8}
+
+/* おうえん */
+.voices{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.voice{border-radius:22px;background:#fff;border:1px solid var(--line);padding:22px}
+.voice q{display:block;font-family:"Zen Maru Gothic";font-weight:900;font-size:18px;line-height:1.55;quotes:none}
+.voice p{margin-top:14px;font-size:14px;font-weight:700}.voice p small{display:block;font-weight:400;color:var(--sub);font-size:12px;line-height:1.5}
+
+/* しせいれぽーと */
+.reports{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.rep{background:#fff;border-radius:22px;padding:22px;text-decoration:none;display:block;border:1px solid var(--line)}
+.rep .no{font-family:"Zen Maru Gothic";font-weight:900;font-size:26px}
+.rep time{font-size:13px;color:var(--sub);margin-left:8px}
+.rep ul{list-style:none;margin-top:8px;font-size:14px;line-height:1.7}
+.rep li{padding-left:1em;text-indent:-1em}.rep li:before{content:"● ";color:var(--blue)}
+
+/* ミーティング */
+.meet{background:var(--y);border-radius:36px;padding:56px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.meet h2{margin-top:6px}
+.ft{background:#262626;color:#eee;padding:56px 0 40px;margin-top:88px}
+.ft .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft .logo{font-family:"Zen Maru Gothic";font-weight:900;font-size:26px}
+.ft ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.ft ul a{text-decoration:none}
+.ft small{display:block;margin-top:30px;color:#aaa}
+.mock{position:fixed;left:12px;bottom:12px;z-index:30;background:#000;color:#fff;font-size:12px;padding:4px 10px;border-radius:6px;opacity:.75}
+
+@media (max-width:900px){.cards,.reports{grid-template-columns:1fr 1fr}.voices{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  .hd .pills{display:none}.hd .logo{opacity:1}
+  .mv{padding-top:84px}.mv .catch{position:static;writing-mode:horizontal-tb;font-size:17px;margin-top:10px}
+  .stage>:nth-child(1),.stage>:nth-child(n+5){display:none}
+  .now-grid,.row,.cards,.reports,.voices,.meet{grid-template-columns:1fr}
+  .row:nth-child(even) .pic{order:0}.pic{max-width:240px}
+  .sheet{border-radius:28px 28px 0 0}.sec{padding:60px 0}.meet{padding:32px 24px}
+  .feed li a{grid-template-columns:1fr;gap:0}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a class="logo" href="#top">佐藤まさたか</a>
+  <ul class="pills">
+    <li><a href="#now">あたらしい発信</a></li><li><a href="#keep">やくそく</a></li><li><a href="#works">しごと</a></li>
+    <li><a href="#voices">おうえん</a></li><li><a href="#report">しせいれぽーと</a></li>
+  </ul>
+  <a class="cta" href="#contact">✉ れんらく</a>
+</header>
+
+<main id="top">
+<section class="mv">
+  <p class="catch">このまちには、<br>「まさたか」がいる。</p>
+  <p class="role">東村山市議会議員　超党派無所属</p>
+  <h1>まさたか<small>佐藤まさたか</small></h1>
+  <div class="stage" id="stage"></div>
+  <div class="badge">つなぐ力。つながって生まれる力。</div>
+  <ul class="pills pillrow">
+    <li><a href="#now">あたらしい発信</a></li><li><a href="#keep">やくそく</a></li><li><a href="#works">しごと</a></li>
+    <li><a href="#voices">おうえん</a></li><li><a href="#report">しせいれぽーと</a></li><li><a href="#contact">れんらく</a></li>
+  </ul>
+</section>
+
+<div class="sheet">
+<section class="now" id="now"><div class="wrap">
+  <span class="label">いまの まさたか</span>
+  <div class="now-grid">
+    <div class="box">
+      <h3>ブログの新着 <a href="" data-sns="blog">ブログをひらく →</a></h3>
+      <ul class="feed" id="feed"></ul>
+    </div>
+    <div class="jump">
+      <a href="" data-sns="x"><span class="ic" style="background:#111">𝕏</span><span><b>X</b><small>旧Twitter。身近な話題をタイムリーに</small></span></a>
+      <a href="" data-sns="facebook"><span class="ic" style="background:#1877F2">f</span><span><b>Facebook</b><small>イベントや議会の報告</small></span></a>
+      <a href="#report"><span class="ic" style="background:var(--blue)">📰</span><span><b>しせいれぽーと</b><small>最新 第115号（2026.10.19）</small></span></a>
+      <p class="note">※本番では、ここに X・Facebook の投稿を1本ずつ選んで埋め込めます（自動で最新に入れ替わる表示は、ログインしていない人には出ないため）。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="about"><div class="wrap">
+  <span class="label">ごあいさつ</span>
+  <h2>つなぐ力、<br>つながって生まれる力が<br>幸せをつくる。</h2>
+  <p class="lead">子どもや若者、ママやパパたち、働き盛りの皆さん、障がいや難病をお持ちの方、外国籍の方、そして社会を支えて来られたご高齢の方など、あらゆる声を聴きにどこにでも出向きます。地域をつなぎ、世代をつないで、新しい時代にふさわしい東村山をつくっていきましょう。</p>
+</div></section>
+
+<section class="sec" id="keep" style="padding-top:0"><div class="wrap">
+  <span class="label">ずっと続けていること</span>
+  <h2>3つのやくそく</h2>
+  <div id="rows"></div>
+</div></section>
+
+<section class="sec" id="works" style="background:#fff;padding-top:0"><div class="wrap">
+  <span class="label">しごと</span>
+  <h2>これまでに力を入れてきたこと</h2>
+  <div class="cards" id="cards"></div>
+</div></section>
+</div>
+
+<section class="sec" id="voices"><div class="wrap">
+  <span class="label">おうえん</span>
+  <h2>全国の仲間から</h2>
+  <div class="voices" id="voicesList"></div>
+</div></section>
+
+<section class="sec" id="report" style="padding-top:0"><div class="wrap">
+  <span class="label">しせいれぽーと</span>
+  <h2>紙のレポートも、ここで読めます</h2>
+  <div class="reports" id="reps"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="meet">
+    <div id="meetFace"></div>
+    <div>
+      <span class="label" style="background:#fff">まさたかミーティング</span>
+      <h2>だれでも参加できます。<br>市政のこと、話しませんか。</h2>
+      <p>議会の前と後に、会場とオンラインで開いています。日程はブログとSNSでお知らせします。ご意見・ご相談はお気軽にどうぞ。</p>
+      <p style="margin-top:18px"><a class="cta" href="">✉ れんらくする（事務所の連絡先）</a></p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div><div class="logo">佐藤まさたか</div><p>東村山市議会議員　超党派無所属</p></div>
+  <ul><li><a href="#now">あたらしい発信</a></li><li><a href="#keep">やくそく</a></li><li><a href="#works">しごと</a></li><li><a href="#voices">おうえん</a></li><li><a href="#report">しせいれぽーと</a></li><li><a href="#contact">れんらく</a></li></ul>
+</div><div class="wrap"><small>© Sato Masataka.</small></div></footer>
+<div class="mock">A案 検討用モック</div>
+
+<script src="data.js"></script><script src="figures.js"></script>
+<script>
+const D=SATO,$=id=>document.getElementById(id);
+document.querySelectorAll("[data-sns]").forEach(a=>{a.href=D.sns[a.dataset.sns];a.target="_blank";a.rel="noopener"});
+// 主役の絵：まさたかくんを真ん中に、まちの人たち
+const ppl=FIG.crowd(230), mid=`<div class="hero">${FIG.face(170)}<div class="body"></div></div>`;
+$("stage").innerHTML=ppl.slice(0,3).join("")+mid+ppl.slice(3).join("");
+$("meetFace").innerHTML=FIG.face(180);
+loadBlog(items=>{$("feed").innerHTML=items.map(b=>`<li><a href="${b.url}" target="_blank" rel="noopener"><time>${fmtDate(b.date)}</time><span>${b.title}</span></a></li>`).join("")});
+const pics=[`<div style="display:flex;align-items:flex-end">${FIG.face(170)}</div>`,`<div style="display:flex;align-items:flex-end;gap:6px">${FIG.crowd(200).slice(3,6).join("")}</div>`,`<div style="display:flex;align-items:flex-end;gap:4px">${FIG.crowd(170).slice(0,3).join("")}${FIG.crowd(170)[6]}</div>`],cols=["#2E9BD6","#E2483D","#3A9A5B"];
+$("rows").innerHTML=D.promises.map((p,i)=>`<div class="row"><div><div class="num"><b style="color:${cols[i]}">0${i+1}</b><small>｜ ${p.en}</small></div><h3>${p.title}</h3><p>${p.body}</p></div><div class="pic">${pics[i]}</div></div>`).join("");
+$("cards").innerHTML=D.works.map(w=>`<div class="card"><span class="tag">#${w.tag}</span><h3>${w.title}</h3><p>${w.body}</p></div>`).join("");
+$("voicesList").innerHTML=D.supporters.map(s=>`<div class="voice"><q>${s.head}</q><p>${s.name}<small>${s.role}</small></p></div>`).join("");
+$("reps").innerHTML=D.reports.map(r=>`<a class="rep" href=""><span class="no">第${r.no}号</span><time>${fmtDate(r.date)}</time><ul>${r.topics.map(t=>`<li>${t}</li>`).join("")}</ul></a>`).join("");
+const hd=$("hd");addEventListener("scroll",()=>hd.classList.toggle("on",scrollY>300));
+</script>
+</body>
+</html>
