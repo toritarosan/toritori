@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8"><!-- gx:shim:start --><script>(function(){
+ var PROD="https://toritarosan.github.io/Kaigiroku/", LOCAL={"index.html": "index.html", "list.html": "list.html", "search.html": "search.html", "giin.html": "giin.html", "kyou.html": "kyou.html", "accuracy.html": "accuracy.html", "shiryo/index.html": "shiryo.html", "shiryo/": "shiryo.html", "shiryo/R8.12.11_建設環境委員会.html": "s1211.html", "R8.12.11_建設環境委員会.html": "m1211.html", "R8.10.22_庁舎等建設及び公共施設マネジメント推進調査特別委員会.html": "m1022.html", "R8.10.5_本会議.html": "m1005.html", "R8.6.2_本会議.html": "m0602.html", "icon.svg": "icon.svg"}, OWN=["accuracy.html", "giin.html", "hero.webp", "icon.svg", "index.html", "kyou.html", "list.html", "m0602.html", "m1005.html", "m1022.html", "m1211.html", "photo.html", "s1211.html", "search.html", "shiryo.html"];
+ var here=location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'');
+ function fix(u){
+  if(!u||u.indexOf(here)!==0)return u;
+  var rest=u.slice(here.length),m=rest.match(/^([^?#]*)(.*)$/),p;
+  try{p=decodeURIComponent(m[1]);}catch(e){p=m[1];}
+  if(p===''||OWN.indexOf(p)>=0)return u;
+  if(LOCAL[p])return here+LOCAL[p]+m[2];
+  return PROD+m[1]+m[2];
+ }
+ function onLink(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href');if(!h||h.charAt(0)==='#')return;var u=fix(a.href);if(u!==a.href)a.setAttribute('href',u);}
+ ['click','auxclick','focusin','pointerover'].forEach(function(t){document.addEventListener(t,onLink,true);});
+ var f0=window.fetch;
+ if(f0)window.fetch=function(i,o){
+  var isReq=(typeof Request!=='undefined')&&(i instanceof Request);
+  var s=isReq?i.url:String(i&&i.href||i);
+  if(s.indexOf('script.google.com/macros/')>=0)return Promise.resolve(new Response('{}',{status:200}));
+  try{var a=new URL(s,location.href).href,u=fix(a);if(u!==a)i=isReq?new Request(u,i):u;}catch(e){}
+  return f0.call(this,i,o);
+ };
+ if(navigator.sendBeacon){var b0=navigator.sendBeacon.bind(navigator);
+  navigator.sendBeacon=function(u,d){if(String(u).indexOf('script.google.com/macros/')>=0)return true;return b0(u,d);};}
+ document.addEventListener('error',function(e){var t=e.target;
+  if(t&&t.tagName==='IMG'&&!t.getAttribute('data-gx-fixed')){var u=fix(t.src);if(u!==t.src){t.setAttribute('data-gx-fixed','1');t.src=u;}}},true);
+})();</script><!-- gx:shim:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全文検索 — 小金井市議会 非公式会議録</title>
+<meta name="description" content="小金井市議会の会議録を、発言内容・発言者名・議案番号で全文検索（非公式）。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="小金井市議会 非公式会議録">
+<meta property="og:title" content="会議録 全文検索｜小金井市議会 非公式会議録">
+<meta property="og:description" content="小金井市議会の会議録を、発言内容・発言者名・議案番号で全文検索（非公式）。">
+<meta property="og:url" content="https://toritarosan.github.io/Kaigiroku/search.html">
+<meta property="og:image" content="https://toritarosan.github.io/Kaigiroku/ogp.png">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="小金井市議会の本会議・委員会の会議録を、発言内容・発言者・議案番号で横断検索できます（非公式）。">
+<style>
+:root{
+  --navy:#157a4b; --navy-soft:#e7f4ec; --pop:#e8482a;
+  --bg:#fbf9f4; --surface:#fff; --ink:#1a1a1a; --text:#333; --muted:#666;
+  --line:#e6e6e6; --border:#ccc; --radius:2px;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;}
+.topbar{height:6px;background:var(--navy);}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 64px;}
+header.h{padding:26px 0 8px;}
+header.h .kicker{font-size:.72rem;letter-spacing:.2em;color:var(--navy);font-weight:700;margin:0 0 6px;}
+header.h h1{font-size:1.5rem;font-weight:900;color:var(--navy);margin:0;}
+header.h p.tag{margin:8px 0 0;color:var(--muted);font-size:.82rem;}
+header.h a.back{display:inline-block;margin-top:10px;color:var(--navy);font-weight:700;font-size:.82rem;text-decoration:none;}
+header.h a.back:hover{text-decoration:underline;}
+
+.searchbox{position:sticky;top:0;background:var(--bg);padding:14px 0 8px;z-index:5;}
+.searchbox .ip{position:relative;}
+.searchbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#767676;}
+.searchbox input{width:100%;padding:14px 16px 14px 42px;font-size:1rem;font-family:inherit;color:var(--ink);
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);outline:none;}
+.searchbox input:focus{border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-soft);}
+.hint{margin:8px 2px 0;color:var(--muted);font-size:.74rem;}
+
+.facets{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;}
+.facet{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);color:var(--text);
+  font-family:inherit;font-size:.76rem;font-weight:500;padding:5px 11px;border-radius:999px;cursor:pointer;transition:.12s;}
+.facet:hover{background:#e9e9e9;}
+.facet.is-active{background:var(--navy-soft);color:var(--navy);border-color:var(--navy);font-weight:700;}
+
+.status{margin:14px 2px 6px;color:var(--muted);font-size:.82rem;}
+.results{display:flex;flex-direction:column;gap:10px;margin-top:6px;}
+.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px 15px;text-decoration:none;color:inherit;transition:.12s;}
+.card:hover{border-color:var(--navy);box-shadow:0 2px 8px rgba(21,49,90,.08);}
+.card .row1{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.card .date{font-variant-numeric:tabular-nums;font-weight:700;font-size:.78rem;color:var(--ink);}
+.card .ttl{font-weight:700;color:var(--navy);font-size:.96rem;}
+.card .badge{font-size:.6rem;font-weight:700;color:#fff;background:var(--navy);padding:1px 7px;border-radius:999px;letter-spacing:.04em;}
+.card .badge.sokuho{background:#a06a00;}
+.card .badge.draft{background:#b83a25;}
+.card .cat{font-size:.68rem;color:var(--muted);}
+.card .who{margin:7px 0 0;font-size:.76rem;color:var(--navy);font-weight:700;}
+.card .snip{margin:5px 0 0;font-size:.84rem;color:var(--text);line-height:1.7;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.card .snip mark{background:#ffe066;color:inherit;padding:0 1px;border-radius:2px;}
+.card .jump{margin:7px 0 0;font-size:.72rem;color:var(--pop);font-weight:700;}
+.empty{text-align:center;padding:48px 16px;color:var(--muted);font-size:.9rem;}
+.loading{text-align:center;padding:48px 16px;color:var(--muted);font-size:.9rem;}
+.footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.74rem;line-height:1.8;}
+.footer a{color:var(--navy);font-weight:700;}
+@media(max-width:560px){header.h h1{font-size:1.25rem;} .card .ttl{font-size:.9rem;}}
+@media(max-width:640px){
+  .searchbox.has-q .hint,.searchbox.has-q .ai-examples{display:none;}
+  .facets{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:8px 0 0;padding-bottom:2px;
+    -webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent);}
+  .facets::-webkit-scrollbar{display:none;}
+  .facets .facet{flex:0 0 auto;white-space:nowrap;}
+}
+
+/* AI質問(2026-09-17: search.htmlとqa.htmlを統合。全文検索はこれまで通りサーバー非依存・無料のまま、
+   疑問文を入力したときだけ任意でAIの回答(HF Space API)も呼べるようにする) */
+.ai-examples{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;}
+.ai-examples .lbl{font-size:.74rem;color:var(--muted);margin-right:2px;}
+.ai-ex{background:transparent;border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:.76rem;
+  padding:5px 11px;border-radius:999px;cursor:pointer;}
+.ai-ex:hover{background:var(--navy-soft);border-color:var(--navy);color:var(--navy);}
+.ai-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0;}
+.ai-row.hidden{display:none;}
+.ai-btn{background:var(--navy);color:#fff;border:none;font-family:inherit;font-weight:700;font-size:.84rem;
+  padding:9px 18px;border-radius:var(--radius);cursor:pointer;}
+.ai-btn:hover{opacity:.9;}
+.ai-btn:disabled{background:#aaa;cursor:default;}
+.ai-quota{font-size:.74rem;color:var(--muted);}
+.ai-answer{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:10px;
+  font-size:.92rem;line-height:1.9;white-space:pre-wrap;word-break:break-word;}
+.ai-answer .ai-cite{color:var(--navy);font-weight:700;text-decoration:none;}
+.ai-answer .ai-cite:hover{text-decoration:underline;}
+.ai-sources{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);}
+.ai-sources h2{font-size:.8rem;color:var(--muted);margin:0 0 8px;font-weight:700;}
+.ai-sources ol{margin:0;padding-left:1.4em;font-size:.8rem;}
+.ai-sources a{color:var(--navy);}
+.ai-notice{background:var(--navy-soft);border-radius:var(--radius);padding:10px 14px;margin-top:10px;font-size:.8rem;}
+
+  /* サイト共通ヘッダー（トップと同系の緑＋クリーム） */
+  .sitenav{background:#fff;border-bottom:1px solid #e4dccf;position:sticky;top:0;z-index:60;}
+  html.embedded .sitenav{display:none;}
+  .sitenav-in{max-width:1100px;margin:0 auto;padding:0 18px;min-height:52px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .sitenav-brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#157a4b;font-weight:700;font-size:1rem;white-space:nowrap;}
+  .sitenav-brand img{display:block;border-radius:2px;}
+  .sitenav-links{margin-left:auto;display:flex;align-items:center;gap:2px;flex-wrap:wrap;}
+  .sitenav-links a{color:#2a2620;font-size:.84rem;font-weight:600;text-decoration:none;padding:8px 11px;border-radius:2px;white-space:nowrap;}
+  .sitenav-links a:hover{color:#157a4b;background:#e7f4ec;}
+  .sitenav-links .ext{color:#8a8073;font-size:.8em;margin-left:1px;}
+  @media(max-width:640px){.sitenav-in{min-height:0;padding:8px 14px;}.sitenav-links a{padding:6px 9px;font-size:.8rem;}}
+
+  /* パンくず */
+  .crumb{background:#fbf9f4;border-bottom:1px solid #eee7db;position:sticky;top:52px;z-index:59;}
+  html.embedded .crumb{display:none;}
+  .crumb-in{max-width:1100px;margin:0 auto;padding:8px 18px;font-size:.76rem;color:#8a8073;display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.5;}
+  .crumb a{color:#157a4b;text-decoration:none;font-weight:600;}
+  .crumb a:hover{text-decoration:underline;}
+  .crumb .sep{color:#c9c0b2;}
+  .crumb .cur{color:#4a443b;font-weight:600;}
+
+  @media(max-width:640px){.crumb{position:static;} .site-header{position:static;} .sitenav-in{flex-wrap:nowrap;} .sitenav-links{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;}}
+
+  /* ページトップへ戻る */
+  .to-top{position:fixed;bottom:20px;right:20px;z-index:900;width:44px;height:44px;border:none;border-radius:50%;background:#157a4b;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,background .15s;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+  .to-top.show{opacity:.92;visibility:visible;transform:none;}
+  .to-top:hover{opacity:1;background:#12633d;}
+</style>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+<!-- gx:css:start --><style id="gx-css">
+:root{--gx-ground:#f0f3f8;--gx-card:#fff;--gx-ink:#1a2436;--gx-text:#364257;--gx-muted:#586479;--gx-line:#d5dcea;
+ --gx-deep:#173a70;--gx-accent:#1f4b8f;--gx-soft:#e3ebf8;--gx-edge:#b8c9e8;--gx-on-deep:#e6edf8;--gx-warn:#e8482a;--gx-focus:#0b57d0;
+ --gx-sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",Meiryo,system-ui,sans-serif;--gx-num:"Bahnschrift","DIN Alternate","Avenir Next","Helvetica Neue","Segoe UI",system-ui,sans-serif;
+ --gx-shadow:0 2px 4px rgba(10,20,40,.10),0 14px 34px rgba(10,20,40,.22)}
+html{color-scheme:light}
+body{background:var(--gx-ground);font-family:var(--gx-sans)}
+:focus-visible{outline:3px solid var(--gx-focus)!important;outline-offset:3px}
+.gx-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gx-band,.gx-hd,.gx-ft{font-family:var(--gx-sans);letter-spacing:0;text-align:left}
+.gx-band *,.gx-hd *,.gx-ft *{box-sizing:border-box;letter-spacing:0}
+.gx-band{background:#262b2f;color:#eef1f3;font-size:12.5px;line-height:1.5;display:flex;flex-wrap:wrap;justify-content:center;
+ align-items:center;gap:4px 14px;padding:3px 16px;min-height:30px;position:relative;z-index:61}
+.gx-band b{font-weight:700}.gx-band .gx-wide{display:none}
+@media(min-width:1100px){.gx-band .gx-wide{display:inline}}
+.gx-hd{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--gx-line);margin:0;padding:0}
+.gx-in{max-width:1136px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px;min-height:62px}
+.gx-brand{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none!important;color:var(--gx-ink)!important;
+ margin-right:auto;min-height:44px;border-radius:6px;background:none!important;padding:0}
+.gx-brand svg{width:36px;height:36px;flex:none;display:block}
+.gx-bt{display:grid;line-height:1.25}.gx-bs{font-size:12px;color:var(--gx-muted);font-weight:700}
+.gx-bn{font-size:17px;font-weight:700;white-space:nowrap;color:var(--gx-ink)}
+.gx-nav{display:flex;align-items:center;gap:2px;flex:none;margin:0;padding:0;background:none;border:0}
+.gx-nav a,.gx-nav summary{display:inline-flex;align-items:center;height:42px;padding:0 11px;border-radius:8px;font-size:14.5px;
+ font-weight:700;color:var(--gx-ink)!important;text-decoration:none!important;white-space:nowrap;line-height:1;background:none;margin:0;border:0}
+.gx-nav a:hover,.gx-nav summary:hover,.gx-nav a[aria-current]{background:var(--gx-soft)}
+.gx-nav .gx-x{font-weight:500;color:var(--gx-text)!important}
+.gx-ext{width:11px;height:11px;margin-left:5px;flex:none}
+.gx-more{position:relative;display:none}
+.gx-more summary{cursor:pointer;list-style:none;gap:4px}.gx-more summary::-webkit-details-marker{display:none}
+.gx-more summary::after{content:"";width:0;height:0;border-left:4.5px solid transparent;border-right:4.5px solid transparent;
+ border-top:6px solid currentColor;margin-left:2px}
+.gx-more[open] summary::after{transform:rotate(180deg)}
+.gx-more ul{position:absolute;right:0;top:50px;background:#fff;border:1px solid var(--gx-line);border-radius:6px;box-shadow:var(--gx-shadow);
+ padding:8px;min-width:230px;display:grid;margin:0;list-style:none;z-index:70}
+.gx-more li{list-style:none;margin:0;padding:0}
+.gx-more li a{display:flex;width:100%;border-radius:6px}
+.gx-more .gx-only-sp{display:none}
+@media(max-width:1099px){.gx-nav .gx-only-pc{display:none}.gx-more{display:block}}
+@media(max-width:979px){.gx-hd{position:static}}
+@media(max-width:719px){.gx-in{gap:6px;min-height:56px;padding:0 14px}.gx-brand svg{width:32px;height:32px}.gx-bn{font-size:16px}
+ .gx-nav a,.gx-nav summary{padding:0 10px;font-size:14px}.gx-nav .gx-only-tab,.gx-nav .gx-pc{display:none}.gx-more .gx-only-sp{display:block}}
+@media(max-width:359px){.gx-in{min-height:52px}}
+.gx-ft{background:#fff;border-top:1px solid var(--gx-line);margin:48px 0 0;padding:0;color:var(--gx-text);font-size:13.5px;line-height:1.8}
+.gx-ft-in{max-width:1136px;margin:0 auto;padding:26px 20px 34px}
+.gx-ft p{margin:0}.gx-ft-row{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+.gx-ft-n{font-weight:700;color:var(--gx-ink);font-size:15px}
+.gx-ft ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}.gx-ft li{list-style:none}
+.gx-ft a{color:var(--gx-accent)}
+.gx-ft-note{margin-top:14px!important;font-size:12.5px;color:var(--gx-muted)}
+@media(max-width:719px){.gx-ft-in{padding:22px 14px 30px}}
+
+.crumb{position:static;background:#e8edf5;border-bottom:1px solid var(--gx-line)}
+.crumb-in{box-sizing:border-box;max-width:var(--gx-pw,1136px);margin:0 auto;padding:9px 20px;font-size:13px;line-height:1.5;
+ color:var(--gx-muted);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.crumb a{color:var(--gx-accent);text-decoration:none;font-weight:600}
+.crumb a:hover{text-decoration:underline;text-underline-offset:3px}
+.crumb .sep{color:var(--gx-muted);margin:0}
+.crumb .cur{color:var(--gx-ink);font-weight:600}
+@media(max-width:719px){.crumb-in{padding:8px 14px;flex-wrap:nowrap;white-space:nowrap}
+ .crumb .cur{min-width:0;overflow:hidden;text-overflow:ellipsis}.crumb .sep,.crumb a{flex:none}}
+
+.to-top{background:var(--gx-accent);border-radius:6px}.to-top:hover{background:var(--gx-deep)}
+
+:root{--navy:#1f4b8f;--navy-soft:#e3ebf8;--pop:#e8482a;--bg:#f0f3f8;--surface:#fff;--ink:#1a2436;--text:#364257;
+ --muted:#586479;--line:#d5dcea;--border:#b9c4d6;--radius:6px}
+.topbar{display:none}
+:root{--gx-pw:880px}
+.wrap{max-width:880px;padding-left:20px;padding-right:20px;box-sizing:border-box}
+.searchbox{top:63px;background:var(--gx-ground);padding-top:16px}
+.searchbox input{border-radius:8px;border:1.5px solid var(--gx-accent);font-size:16px}
+.searchbox input:focus{box-shadow:0 0 0 3px var(--gx-soft)}
+.searchbox input:focus-visible{outline:2px solid var(--gx-accent)!important;outline-offset:1px}
+.facets::before{flex:none;align-self:center;margin-right:4px;font-size:12.5px;font-weight:700;color:var(--gx-ink)}
+#catFacets::before{content:"会議の種類"}
+#srcFacets::before{content:"記録の種類"}
+.facets:not(:has(.facet))::before{display:none}
+.hint{font-size:12.5px;line-height:1.7}
+.facet,.ai-ex{border-radius:6px;font-size:13px;background:#fff}
+.facet:hover,.ai-ex:hover{background:var(--gx-soft);color:var(--gx-deep);border-color:var(--gx-accent)}
+.facet.is-active{background:var(--gx-soft);color:var(--gx-deep);border-color:var(--gx-accent)}
+.ai-btn{border-radius:8px;background:var(--gx-accent)}
+.card{border-radius:6px}
+.card:hover{border-color:var(--gx-accent);box-shadow:0 2px 10px rgba(10,20,40,.08)}
+.card .ttl{color:var(--gx-accent)}
+.card .badge,.card .badge.sokuho,.card .badge.draft{background:var(--gx-soft);color:var(--gx-ink);border:1px solid var(--gx-edge);
+ border-radius:4px;font-size:11px;padding:0 7px;letter-spacing:0}
+.card .badge::before{content:"";display:inline-block;vertical-align:-1px;margin-right:6px;width:10px;height:10px;border-radius:2px;border:1.5px solid var(--gx-accent);box-sizing:border-box;background:var(--gx-accent)}
+.card .badge.draft::before{content:"";display:inline-block;vertical-align:-1px;margin-right:6px;width:10px;height:10px;border-radius:2px;border:1.5px solid var(--gx-accent);box-sizing:border-box;background:linear-gradient(90deg,var(--gx-accent) 50%,transparent 50%)}
+.card .badge.sokuho::before{content:"";display:inline-block;vertical-align:-1px;margin-right:6px;width:10px;height:10px;border-radius:2px;border:1.5px solid var(--gx-accent);box-sizing:border-box;background:transparent}
+.card .who{color:var(--gx-deep)}
+.card .jump{color:var(--gx-accent)}
+.ai-answer,.ai-notice{border-radius:6px}
+@media(max-width:979px){.searchbox{top:0}}
+@media(max-width:719px){.wrap{padding-left:14px;padding-right:14px}
+ .facets{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);
+  padding-right:28px}}
+
+.gx-pband{--gx-tend:max(800px,calc(50% - var(--gx-pw,1136px)/2 + 800px));
+ position:relative;display:flex;align-items:flex-end;min-height:168px;color:#fff;
+ background:#173a70 url("hero.webp") center 58%/cover no-repeat;font-family:var(--gx-sans)}
+.gx-pband::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,36,72,.90) 0,rgba(23,58,112,.82) var(--gx-tend),rgba(23,58,112,.32) calc(var(--gx-tend) + 260px),rgba(23,58,112,.22) 100%)}
+.gx-pband-in{position:relative;box-sizing:border-box;width:100%;max-width:var(--gx-pw,1136px);margin:0 auto;padding:30px 20px 32px}
+.gx-pband-in>*{margin:0!important;color:var(--gx-on-deep)!important;letter-spacing:0!important;text-transform:none!important;
+ font-family:var(--gx-sans)!important;text-shadow:0 1px 10px rgba(5,14,30,.35)}
+.gx-pband-in>:is(.kicker,.eyebrow,.ey,.date){font-size:13.5px!important;font-weight:700!important;line-height:1.6!important;padding:0!important}
+.gx-pband-in>:is(h1,h2){color:#fff!important;font-size:30px!important;font-weight:700!important;line-height:1.35!important;
+ margin-top:4px!important;text-wrap:pretty;overflow-wrap:anywhere;word-break:auto-phrase}
+.gx-pband-in>:is(.lead,.tag,p,.sub):not(.kicker):not(.date){font-size:14.5px!important;font-weight:500!important;line-height:1.75!important;
+ margin-top:8px!important;max-width:780px;text-wrap:pretty}
+.gx-pband-in>:is(.lead,.tag,p,.sub) b,.gx-pband-in>:is(.lead,.tag,p,.sub) strong{color:#fff}
+.gx-pband-credit{position:absolute;right:14px;bottom:10px;padding:2px 8px;background:rgba(10,22,44,.78);color:#fff!important;
+ font-size:11.5px;line-height:1.7;border-radius:2px;text-underline-offset:3px;text-shadow:none}
+@media(max-width:719px){
+ .gx-pband{min-height:0}
+ .gx-pband::before{background:linear-gradient(180deg,rgba(23,58,112,.80) 0%,rgba(16,36,72,.90) 100%)}
+ .gx-pband-in{padding:16px 14px 32px}
+ .gx-pband-in>:is(h1,h2){font-size:23px!important}
+ .gx-pband-in>:is(.lead,.tag,p,.sub):not(.kicker):not(.date){font-size:13.5px!important;line-height:1.65!important;margin-top:6px!important}
+}
+@media print{.gx-pband{background:none;color:#000;min-height:0}.gx-pband::before,.gx-pband-credit{display:none}
+ .gx-pband-in>*{color:#000!important;text-shadow:none}}
+</style><!-- gx:css:end --></head>
+<body>
+<div class="topbar"></div>
+<script>try{if(window.self!==window.top)document.documentElement.classList.add('embedded');}catch(e){document.documentElement.classList.add('embedded');}</script>
+<!-- gx:header:start --><div class="gx-band" role="note" aria-label="このページについて"><b>デザインのサンプル</b>（本番ではありません）<span class="gx-wide">見本は一部のページだけです。ほかのリンクは公開中のページへ移ります</span></div><header class="gx-hd"><div class="gx-in"><a class="gx-brand" href="index.html" aria-label="小金井市議会 非公式会議録 ホーム"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#1f4b8f"/><path d="M18 12h20l10 10v30a2 2 0 0 1-2 2h-28a2 2 0 0 1-2-2v-38a2 2 0 0 1 2-2z" fill="#fff"/><path d="M38 12v10h10z" fill="#b8c9e8"/><rect x="22" y="30" width="20" height="3.2" rx="1.6" fill="#e8482a"/><rect x="22" y="37" width="20" height="3.2" rx="1.6" fill="#1f4b8f"/><rect x="22" y="44" width="14" height="3.2" rx="1.6" fill="#1f4b8f"/></svg><span class="gx-bt"><span class="gx-bs">小金井市議会</span><span class="gx-bn">非公式会議録</span></span></a><nav class="gx-nav" aria-label="サイト内の移動"><a class="gx-only-pc" href="index.html">ホーム</a><a class="gx-only-pc" href="kyou.html">きょうの一般質問</a><a class="" href="search.html" aria-current="page"><span class="gx-pc">全文</span>検索</a><a class="gx-only-tab" href="list.html">会議一覧</a><a class="gx-only-pc" href="giin.html">議員別発言</a><a class="gx-only-pc" href="accuracy.html">精度</a><a class="gx-only-pc gx-x" href="https://www.city.koganei.tokyo.dbsr.jp/">公式 会議録<svg class="gx-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2H10v5.5M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gx-vh">（別のサイト）</span></a><a class="gx-only-pc gx-x" href="https://www.youtube.com/koganei_shigikai">原典動画<svg class="gx-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2H10v5.5M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gx-vh">（別のサイト）</span></a><details class="gx-more"><summary>メニュー</summary><ul><li><a href="kyou.html">きょうの一般質問</a></li><li class="gx-only-sp"><a href="list.html">会議一覧</a></li><li><a href="giin.html">議員別発言</a></li><li><a href="accuracy.html">精度</a></li><li><a href="https://www.city.koganei.tokyo.dbsr.jp/">公式 会議録<svg class="gx-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2H10v5.5M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gx-vh">（別のサイト）</span></a></li><li><a href="https://www.youtube.com/koganei_shigikai">原典動画<svg class="gx-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2H10v5.5M10 2 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gx-vh">（別のサイト）</span></a></li></ul></details></nav></div></header><!-- gx:header:end -->
+<nav class="crumb" aria-label="パンくずリスト"><div class="crumb-in"><a href="index.html">ホーム</a><span class="sep">›</span><span class="cur">全文検索</span></div></nav>
+
+<div class="wrap">
+  <header class="h">
+    <p class="kicker">小金井市議会</p>
+    <h1>会議録 全文検索</h1>
+    <p class="tag">発言内容・発言者名・議案番号で、本会議・委員会を横断検索できます。質問文で入力すると、AIがまとめて回答することもできます（非公式アーカイブ）。</p>
+  </header>
+
+  <div class="searchbox">
+    <div class="ip">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="q" placeholder="例: 学童保育　給食費　議案第40号／庁舎問題についてどんな議論がある？" autocomplete="off" autofocus>
+    </div>
+    <p class="hint">スペース区切りで複数語のAND検索。発言者名・議案番号・キーワードに対応。検索結果をクリックすると会議録の<strong>その発言箇所へ直接ジャンプ</strong>し、語を黄色く強調します。疑問文で入力すると、下にAIへ質問するボタンが出ます（1日30件まで・無料の検索は無制限）。</p>
+    <div class="ai-examples" id="aiExamples">
+      <span class="lbl">こんな質問もできます：</span>
+      <button class="ai-ex" type="button">新市庁舎の建設についてはどういう議論がある？</button>
+      <button class="ai-ex" type="button">学校給食の無償化は議論されている？</button>
+      <button class="ai-ex" type="button">物価高騰対策についてどんな議論がある？</button>
+      <button class="ai-ex" type="button">第一小学校の建て替えはどうなっている？</button>
+    </div>
+    <div class="facets" id="catFacets"></div>
+    <div class="facets" id="srcFacets">
+      <button class="facet is-active" data-src="all">すべて</button>
+      <button class="facet" data-src="official">公式版のみ</button>
+      <button class="facet" data-src="draft">未定稿のみ</button>
+      <button class="facet" data-src="sokuho">速報版のみ</button>
+    </div>
+  </div>
+
+  <div class="ai-row hidden" id="aiRow">
+    <button class="ai-btn" id="aiGo" type="button">この質問をAIに聞く</button>
+    <span class="ai-quota" id="aiQuota"></span>
+  </div>
+  <div id="aiOut"></div>
+
+  <p class="status" id="status">インデックスを読み込み中…</p>
+  <div class="results" id="results"></div>
+  <div class="loading" id="loading">📚 会議録データを読み込んでいます…（初回のみ少し時間がかかります）</div>
+
+  <div class="footer">
+    本文は <a href="https://www.city.koganei.tokyo.dbsr.jp/" target="_blank" rel="noopener">小金井市議会 公式会議録</a> 版（「公式」表示）と、YouTube中継からのAI生成「速報」版を含みます。
+    速報版は発言者名・語句に誤りを含む場合があります。正確な内容は公式会議録または
+    <a href="https://www.youtube.com/koganei_shigikai" target="_blank" rel="noopener">議会YouTube</a> の原本をご確認ください。
+  </div>
+</div>
+
+<script>
+(function(){
+  var DATA=null, activeCat="all", activeSrc="all";
+  var q=document.getElementById('q'),
+      results=document.getElementById('results'),
+      status=document.getElementById('status'),
+      loading=document.getElementById('loading'),
+      catFacets=document.getElementById('catFacets');
+
+  // index の分割ビュー内(iframe)に埋め込まれている場合は「会議一覧に戻る」を隠す（左ペインが一覧）
+  try{ if(window.self!==window.top){ var _bk=document.querySelector('header.h a.back'); if(_bk)_bk.style.display='none'; } }catch(e){}
+
+  function norm(s){ return (s||"").toLowerCase().normalize('NFKC'); }
+  function esc(s){ return (s||"").replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function reEsc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  function highlight(text, rawTerms){
+    var out=esc(text);
+    rawTerms.forEach(function(t){
+      if(!t) return;
+      var re=new RegExp(reEsc(esc(t)),'gi');
+      out=out.replace(re,function(m){return '<mark>'+m+'</mark>';});
+    });
+    return out;
+  }
+
+  // 1つの文字列(発言/要約)から、検索語の最初の出現周辺を切り出して強調
+  function snippet(text, rawTerms){
+    if(!text) return '';
+    var lt=text.toLowerCase(), pos=-1;
+    rawTerms.forEach(function(t){ var p=lt.indexOf(t.toLowerCase()); if(p>=0&&(pos<0||p<pos)) pos=p; });
+    if(pos<0) return esc(text.slice(0,150))+(text.length>150?'…':'');
+    var start=Math.max(0,pos-50), end=Math.min(text.length,pos+120);
+    return (start>0?'…':'')+highlight(text.slice(start,end), rawTerms)+(end<text.length?'…':'');
+  }
+
+  function hay(r){
+    if(r._hay) return r._hay;
+    var t=r.title+' '+r.speakers.join(' ')+' '+r.giann.join(' ')+' '+(r.summary||'');
+    for(var i=0;i<r.turns.length;i++){ t+=' '+r.turns[i][0]+' '+r.turns[i][1]; }
+    r._hay=norm(t); return r._hay;
+  }
+
+  // 検索語が最も多く含まれる「発言ターン or 要約」を特定（ジャンプ先＆スニペット元）
+  function bestLoc(r, terms){
+    var bi=-1, bscore=-1;
+    for(var i=0;i<r.turns.length;i++){
+      var h=norm(r.turns[i][0]+' '+r.turns[i][1]), sc=0;
+      for(var k=0;k<terms.length;k++){ if(h.indexOf(terms[k])>=0) sc++; }
+      if(sc>bscore){ bscore=sc; bi=i; if(sc===terms.length) break; }
+    }
+    var hs=norm(r.summary||''), ss=0;
+    for(var j=0;j<terms.length;j++){ if(hs.indexOf(terms[j])>=0) ss++; }
+    if(bscore<=0 && ss<=0)
+      return {hash:'', text:(r.summary||(r.turns[0]&&r.turns[0][1])||r.title), who:''};
+    if(bscore>=ss)
+      return {hash:'#t'+bi, text:r.turns[bi][1], who:r.turns[bi][0]};
+    return {hash:'#summary', text:r.summary, who:'（AI要約）'};
+  }
+
+  function render(){
+    if(!DATA) return;
+    var query=q.value.trim();
+    try{ history.replaceState(null,'', query?('?q='+encodeURIComponent(query)):location.pathname); }catch(e){}
+    var terms=query?norm(query).split(/\s+/).filter(Boolean):[];
+    var rawTerms=query?query.split(/\s+/).filter(Boolean):[];
+    var qparam=rawTerms.length?('?q='+encodeURIComponent(rawTerms.join(' '))):'';
+
+    var list=DATA.records.filter(function(r){
+      if(activeCat!=='all' && r.cat!==activeCat) return false;
+      if(activeSrc==='official' && !r.official) return false;
+      if(activeSrc==='draft' && !r.draft) return false;
+      if(activeSrc==='sokuho' && (r.official || r.draft)) return false;
+      if(!terms.length) return true;
+      var h=hay(r);
+      return terms.every(function(t){ return h.indexOf(t)>=0; });
+    });
+    _LOGQ=query; _LOGN=list.length;   // 検索ログ用に「確定した語」と件数を保持
+    if(terms.length){
+      list.forEach(function(r){ var h=hay(r),c=0; terms.forEach(function(t){var i=0;while((i=h.indexOf(t,i))>=0){c++;i+=t.length;}}); r._score=c; });
+      list.sort(function(a,b){ return (b._score-a._score)||(b.sortkey-a.sortkey); });
+    } else {
+      list.sort(function(a,b){ return b.sortkey-a.sortkey; });
+    }
+
+    status.textContent = query
+      ? list.length+' 件の会議で「'+query+'」が見つかりました'
+      : '全 '+DATA.records.length+' 会議（キーワードを入力すると本文を検索します）';
+    if(!list.length){ results.innerHTML='<div class="empty">該当する会議が見つかりませんでした。</div>'; return; }
+
+    var html=list.slice(0,80).map(function(r){
+      var href=encodeURI(r.file), who='', snip='';
+      if(terms.length){
+        var loc=bestLoc(r, terms);
+        href=encodeURI(r.file)+qparam+loc.hash;
+        who=loc.who;
+        snip=snippet(loc.text, rawTerms);
+      } else {
+        snip=esc((r.summary||(r.turns[0]&&r.turns[0][1])||'').slice(0,150))+'…';
+      }
+      return '<a class="card" href="'+href+'">'
+        +'<div class="row1">'
+          +'<span class="date">'+esc(r.date)+'</span>'
+          +'<span class="ttl">'+esc(r.meeting)+'</span>'
+          +(r.official?'<span class="badge">公式</span>'
+            :r.draft?'<span class="badge draft">未定稿</span>'
+            :'<span class="badge sokuho">速報</span>')
+          +'<span class="cat">'+esc(r.cat)+'</span>'
+        +'</div>'
+        +(who?'<p class="who">'+esc(who.replace(/^◯/,''))+' の発言</p>':'')
+        +'<p class="snip">'+snip+'</p>'
+        +(terms.length?'<p class="jump">▶ クリックでこの箇所へジャンプ</p>':'')
+      +'</a>';
+    }).join('');
+    if(list.length>80) html+='<div class="empty">上位80件を表示しています。語を追加して絞り込んでください。</div>';
+    results.innerHTML=html;
+  }
+
+  function buildCatFacets(){
+    var cats={}; DATA.records.forEach(function(r){cats[r.cat]=(cats[r.cat]||0)+1;});
+    var order=["本会議","予算特別委員会","決算特別委員会","総務企画委員会","厚生文教委員会","建設環境委員会","議会運営委員会","広報・広聴協議会","特別委員会","協議会・その他"];
+    var h='<button class="facet is-active" data-cat="all">すべて</button>';
+    order.forEach(function(c){ if(cats[c]) h+='<button class="facet" data-cat="'+c+'">'+c+'</button>'; });
+    catFacets.innerHTML=h;
+    [].forEach.call(catFacets.querySelectorAll('.facet'),function(b){
+      b.addEventListener('click',function(){
+        [].forEach.call(catFacets.querySelectorAll('.facet'),function(x){x.classList.remove('is-active');});
+        b.classList.add('is-active'); activeCat=b.getAttribute('data-cat'); render();
+      });
+    });
+  }
+
+  [].forEach.call(document.querySelectorAll('#srcFacets .facet'),function(b){
+    b.addEventListener('click',function(){
+      [].forEach.call(document.querySelectorAll('#srcFacets .facet'),function(x){x.classList.remove('is-active');});
+      b.classList.add('is-active'); activeSrc=b.getAttribute('data-src'); render();
+    });
+  });
+
+  // === 検索ログ（匿名）===============================================
+  // 検索語とヒット件数だけを Google スプレッドシート(search_log)へ蓄積する。
+  // IP・Cookie・個人識別子は一切送らない。入力が 1.5 秒落ち着いた「確定語」だけを送信。
+  var LOG_SEARCHES = true;   // 停止したい時は false にして search.html を再デプロイ
+  var SEARCH_LOG_ENDPOINT = "https://script.google.com/macros/s/AKfycby4Az4VwZI3U-vfLYFuwJCTtpNXqgDaCLxGQ9iHF04RfBUxSqwreJ-d6qwRafup-wLAdg/exec";
+  var _LOGQ='', _LOGN=0, _lastLogged='';
+  function logSearch(){
+    if(!LOG_SEARCHES) return;
+    var term=q.value.trim();
+    if(term.length<2 || term===_lastLogged) return;   // 短すぎ/直前と同一はスキップ（打鍵の途中を貯めない）
+    _lastLogged=term;
+    var n=(_LOGQ===term)?_LOGN:'';                     // render() が保持した最新ヒット件数
+    var payload=JSON.stringify({kind:'search', q:term.slice(0,200), n:n, t:Date.now()});
+    try{ var b=new Blob([payload],{type:'text/plain;charset=utf-8'}); if(navigator.sendBeacon && navigator.sendBeacon(SEARCH_LOG_ENDPOINT,b)) return; }catch(e){}
+    try{ fetch(SEARCH_LOG_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload,keepalive:true,mode:'no-cors'}); }catch(e){}
+  }
+  // === AI質問(2026-09-17: search.htmlとqa.htmlを統合) ================
+  // 全文検索(上記render等)はサーバー非依存・無料のまま完全に維持。疑問文らしい入力の
+  // ときだけ「AIに聞く」ボタンを出し、押されたときだけHF Space APIを呼ぶ(無言の自動発火はしない)。
+  var AI_API = "https://nagatori-gijiroku-qa.hf.space/ask";
+  var AI_HEALTH = AI_API.replace(/\/ask$/, '/health');
+  var AI_MAX_CHARS = 200;
+  // qa_engine.py の _QUESTION_MARKERS / is_keyword_query と同じ判定をJS側に複製(2026-09-17)。
+  // 変更する場合は両方を揃えること。
+  var AI_MARKERS = ["？","?","教えて","ですか","ますか","なぜ","どう","いつ","だれ","誰",
+                    "何を","何が","とは","傾向","比較","長い","短い","多い","少ない","まとめ"];
+  function isKeywordQuery(t){
+    t=(t||"").trim();
+    if(t.length>20) return false;
+    return !AI_MARKERS.some(function(m){ return t.indexOf(m)>=0; });
+  }
+  var aiRow=document.getElementById('aiRow'), aiGo=document.getElementById('aiGo'),
+      aiQuota=document.getElementById('aiQuota'), aiOut=document.getElementById('aiOut');
+
+  function renderAiQuota(remaining, limit){
+    if(remaining==null||limit==null) return;
+    aiQuota.textContent = '（本日のAI残り '+remaining+'/'+limit+'件）';
+  }
+  fetch(AI_HEALTH).then(function(r){return r.json();})
+    .then(function(d){ renderAiQuota(d.daily_remaining, d.daily_limit); }).catch(function(){});
+
+  function updateAiRow(){
+    var v=q.value.trim();
+    var show = v.length>0 && v.length<=AI_MAX_CHARS && !isKeywordQuery(v);
+    aiRow.classList.toggle('hidden', !show);
+  }
+
+  function aiEsc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+  function renderAiAnswer(d){
+    var urls={}; (d.sources||[]).forEach(function(s){ urls[s.n]=s.url; });
+    var html=aiEsc(d.answer).replace(/\[(\d+)\]/g, function(m,n){
+      return urls[n] ? '<a class="ai-cite" href="'+urls[n]+'" target="_blank" rel="noopener">['+n+']</a>' : m;
+    });
+    var src='';
+    if((d.sources||[]).length){
+      src='<div class="ai-sources"><h2>出典（公式会議録）</h2><ol>'+
+        d.sources.map(function(s){ return '<li><a href="'+s.url+'" target="_blank" rel="noopener">'+aiEsc(s.meeting)+'</a></li>'; }).join('')
+        +'</ol></div>';
+    }
+    aiOut.innerHTML = '<div class="ai-answer">'+html+src+'</div>'+
+      '<div class="ai-notice">この回答はAIが会議録の抜粋・集計から生成した非公式の要約です。正確な内容は出典リンク先の公式会議録でご確認ください。</div>';
+  }
+
+  function askAi(text){
+    text=(text||q.value).trim();
+    if(!text) return;
+    aiGo.disabled=true;
+    aiOut.innerHTML='';
+    var prevStatus=status.textContent;
+    status.textContent='AIが考えています…（サーバー起動直後は1分ほどかかることがあります）';
+    fetch(AI_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:text})})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        status.textContent=prevStatus;
+        renderAiQuota(d.daily_remaining, d.daily_limit);
+        if(d.type==='answer'){ renderAiAnswer(d); }
+        else { aiOut.innerHTML='<div class="ai-answer">'+aiEsc(d.message||'回答できませんでした。')+'</div>'; }
+      })
+      .catch(function(e){
+        status.textContent=prevStatus;
+        aiOut.innerHTML='<div class="ai-answer">接続できませんでした。時間をおいて再度お試しください。（'+aiEsc(String(e))+'）</div>';
+      })
+      .finally(function(){ aiGo.disabled=false; });
+  }
+  aiGo.addEventListener('click', function(){ askAi(); });
+  [].forEach.call(document.querySelectorAll('.ai-ex'), function(b){
+    b.addEventListener('click', function(){ q.value=b.textContent; syncQ(); render(); updateAiRow(); askAi(b.textContent); });
+  });
+
+  var sbox=document.querySelector('.searchbox');
+  function syncQ(){ if(sbox) sbox.classList.toggle('has-q', q.value.trim()!==''); }
+  // ④ スマホ幅ではメニュー(.sitenav)も上部に固定されるので、検索欄はその下に固定する（同じ top:0 だと入力欄がメニューの下に潜る）
+  function stickTop(){ if(!sbox) return; var nav=document.querySelector('.sitenav'); var mob=window.matchMedia && window.matchMedia('(max-width:640px)').matches;
+    var p=nav?getComputedStyle(nav).position:''; sbox.style.top=(mob && nav && (p==='sticky'||p==='fixed'))? nav.offsetHeight+'px' : ''; }
+  stickTop(); window.addEventListener('resize', stickTop);
+  // ③ スマホ幅で Enter を押したら、キーボードを閉じて結果の位置へ送る（日本語変換の確定Enterは isComposing/229 で除く）
+  q.addEventListener('keydown',function(e){
+    if(e.key!=='Enter' || e.isComposing || e.keyCode===229) return;
+    if(!window.matchMedia || !window.matchMedia('(max-width:640px)').matches) return;
+    e.preventDefault(); clearTimeout(q._t); render(); updateAiRow(); syncQ(); q.blur();
+    var aiRow=document.getElementById('aiRow');
+    var tgt=(aiRow && !aiRow.classList.contains('hidden')) ? aiRow : status;
+    setTimeout(function(){
+      var y=tgt.getBoundingClientRect().top+window.pageYOffset-(sbox?sbox.offsetHeight+(parseFloat(sbox.style.top)||0):0)-8;
+      var smooth=!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if(y>window.pageYOffset) window.scrollTo({top:y,behavior:smooth?'smooth':'auto'});
+    },60);
+  });
+  q.addEventListener('input',function(){ syncQ(); clearTimeout(q._t); q._t=setTimeout(render,120); clearTimeout(q._lt); q._lt=setTimeout(logSearch,1500); updateAiRow(); });
+
+  fetch('search_index.json').then(function(r){return r.json();}).then(function(d){
+    DATA=d; loading.style.display='none'; var _q=''; try{_q=new URLSearchParams(location.search).get('q')||''; if(_q){q.value=_q;}}catch(e){} buildCatFacets(); render(); updateAiRow(); syncQ(); if(_q){setTimeout(logSearch,1200);}
+  }).catch(function(e){
+    loading.style.display='none';
+    status.textContent='インデックスの読み込みに失敗しました: '+e;
+  });
+})();
+</script>
+<button class="to-top" type="button" aria-label="ページ上部へ戻る" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>(function(){var b=document.querySelector('.to-top');if(!b)return;function u(){b.classList.toggle('show',(window.pageYOffset||document.documentElement.scrollTop)>300);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
+<!-- gx:footer:start --><footer class="gx-ft"><div class="gx-ft-in"><div class="gx-ft-row"><div><p class="gx-ft-n">小金井市議会 非公式会議録 β版</p><p>作成・運営：小金井市議会議員　ながとり太郎</p></div><ul><li><a href="https://www.city.koganei.tokyo.dbsr.jp/">小金井市議会 会議録検索システム<span class="gx-vh">（別のサイト）</span></a></li><li><a href="https://www.youtube.com/koganei_shigikai">小金井市議会 YouTubeチャンネル<span class="gx-vh">（別のサイト）</span></a></li></ul></div><p class="gx-ft-note">データの更新状況やAIの精度には限界があります。内容の正確性・最新性については公式情報をご確認ください。当サイトは、小金井市・市議会とは関係ありません。</p><p class="gx-ft-note">このページはデザインのサンプルです（2026-12-11作成）。本文と数字は公開中のページと同じです。</p></div></footer><!-- gx:footer:end --><!-- gx:js:start --><script>(function(cfg){
+ var root=cfg.head?document.querySelector(cfg.head):document;if(!root)return;
+ var band=document.createElement('div'),inn=document.createElement('div');band.className='gx-pband';inn.className='gx-pband-in';
+ band.appendChild(inn);var n=0;
+ cfg.into.forEach(function(sel){var e=root.querySelector(sel);if(e){inn.appendChild(e);n++;}});
+ if(!n)return;
+ var credit=document.createElement('a');credit.className='gx-pband-credit';credit.href='photo.html';credit.textContent='写真について';
+ band.appendChild(credit);
+ var at=document.querySelector('.crumb')||document.querySelector('.gx-hd');at.parentNode.insertBefore(band,at.nextSibling);
+ (cfg.hide||[]).forEach(function(sel){var e=document.querySelector(sel);if(e){e.hidden=true;e.classList.add('gx-hidden');}});
+ if(cfg.head){if(!root.textContent.trim()&&!root.querySelector('a,button,input,select,img'))root.hidden=true;else root.classList.add('gx-rest');}
+})({"head": "header.h", "into": [".kicker", "h1", ".tag"], "hide": []});
+</script><!-- gx:js:end --></body>
+</html>
