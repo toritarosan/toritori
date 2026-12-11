@@ -237,7 +237,7 @@ body{background:var(--gx-ground);color:var(--gx-text);line-height:1.7}
 .meeting-hero-photo .top{display:none}
 .meeting-hero-photo .date{color:var(--gx-on-deep);font-size:16px;font-weight:700;letter-spacing:0;margin:0 0 6px}
 .meeting-hero-photo h1{color:#fff;font-size:clamp(28px,3.6vw,40px);font-weight:700;line-height:1.3;letter-spacing:0;
- margin:0;max-width:920px;overflow-wrap:anywhere;text-wrap:pretty;word-break:auto-phrase}
+ margin:0;max-width:920px;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .meeting-hero-photo .date,.meeting-hero-photo h1{text-shadow:0 1px 10px rgba(5,14,30,.35)}
 .meeting-photo-credit{position:absolute;right:14px;bottom:10px;padding:2px 8px;background:rgba(10,22,44,.78);color:#fff!important;
  font-size:11.5px;line-height:1.7;border-radius:2px;text-underline-offset:3px}
@@ -259,7 +259,7 @@ body{background:var(--gx-ground);color:var(--gx-text);line-height:1.7}
 .gx-k::before{width:11px;height:11px;margin-right:5px;vertical-align:-1px}
 .gx-k-df::before{background:linear-gradient(90deg,var(--gx-accent) 50%,transparent 50%)}
 .gx-k-ai::before{background:transparent}
-.gx-k[aria-current]{color:var(--gx-ink);font-weight:700;background:var(--gx-soft);box-shadow:0 0 0 1px var(--gx-edge);padding:0 7px;border-radius:2px}
+.gx-k[aria-current]{color:var(--gx-ink);font-weight:700}
 .hero .src.official,.hero .hero-note{display:block;margin:0 0 10px!important;padding:2px 0 2px 14px;border-left:4px solid var(--gx-warn);
  color:var(--gx-text)!important;font-size:14px!important;line-height:1.8!important}
 .hero .src.official a{color:var(--gx-accent);font-weight:700}
@@ -359,7 +359,7 @@ body.gx-spk-on .copy-toast{bottom:78px}
 @media(max-width:979px){html{scroll-padding-top:16px}.meeting-speakers{top:16px}}
 @media(max-width:800px){.gx-kinds{display:flex;margin:0 0 12px}}
 @media(max-width:800px){
- html{scroll-padding-top:64px}
+ html{scroll-padding-top:74px}
  .meeting-hero-photo::before{background:linear-gradient(180deg,rgba(23,58,112,.80) 0%,rgba(16,36,72,.90) 100%)}
  .meeting-layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:12px}
  .meeting-aside{position:sticky;top:0;z-index:55;background:var(--gx-ground);padding:6px 0}
@@ -371,6 +371,7 @@ body.gx-spk-on .copy-toast{bottom:78px}
 @media(max-width:719px){
  .wrap{padding:0 14px 32px}
  .meeting-source{margin:14px 14px 0;padding:16px 16px 18px;line-height:1.65}
+ .meeting-source a{white-space:nowrap}
  .meeting-hero-copy{padding:18px 14px 34px}
  .meeting-hero-photo h1{font-size:clamp(24px,7vw,30px)}
  .meeting-content{padding:18px 14px 24px}
@@ -381,7 +382,7 @@ body.gx-spk-on .copy-toast{bottom:78px}
  .ts{font-size:12.5px;padding:3px 8px;vertical-align:1px}
  .gx-spk{left:12px;right:12px;transform:none;max-width:none;bottom:14px;padding-left:12px}
  body.gx-spk-on .to-top{display:none}
- body.gx-pip-on .gx-spk{bottom:229px}
+ body.gx-pip-on .gx-spk{bottom:249px}
  .gx-spk button{padding:0 10px}
 }
 @media(max-width:359px){.gx-spk{font-size:13px}.gx-spk button{padding:0 8px}}
@@ -1312,6 +1313,18 @@ body.gx-spk-on .copy-toast{bottom:78px}
   var mq=window.matchMedia('(max-width:800px)');
   function node(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
   function openParents(el){for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}
+  // 会議名は長い複合語で、ブラウザには折ってよい位置が分からない（「マネ｜ジメント」と折れる）。
+  // 語の切れ目に <wbr>（折ってよい位置の印・文字ではない）を足し、h1 は keep-all でそれ以外では折らない
+  [].forEach.call(document.querySelectorAll('header.hero h1'),function(h){
+    var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),list=[],t;while((t=w.nextNode()))list.push(t);
+    list.forEach(function(t){
+      var parts=t.data.split(/(?<=及び|並びに)|(?=公共施設|推進|特別委員会|(?<!特別)委員会|協議会)/);
+      if(parts.length<2)return;
+      var f=document.createDocumentFragment();
+      parts.forEach(function(x,i){if(i)f.appendChild(document.createElement('wbr'));f.appendChild(document.createTextNode(x));});
+      t.parentNode.replaceChild(f,t);
+    });
+  });
   // 題を写真の帯へ。断り・記録の種類・生成日・配布資料はそのままの順で札へ移す（文字は変えない）
   var hero=wrap.querySelector('header.hero');
   if(hero&&hero.parentNode===wrap){
